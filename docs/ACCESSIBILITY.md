@@ -14,7 +14,7 @@ The donor detail modal in [`src/components/DonorModal.jsx`](../src/components/Do
 - The page behind the modal cannot scroll while it is open; scrolling is restored when it closes.
 - Actions inside the dialog are native `<button>` elements: "Copy Info" and "Send Request" (disabled while the donor is unavailable). Sending a request closes the modal immediately. The "Request Sent" state appears only when the user reopens that donor's modal.
 
-Contributor expectation: any new modal follows the same pattern — `role="dialog"`, `aria-modal="true"`, a labelled heading, `Escape` to dismiss, focus moved into the dialog on open, focus kept inside the dialog with Tab / Shift+Tab, and focus returned to the element that opened it on close.
+Contributor expectation: any new modal follows the same pattern - `role="dialog"`, `aria-modal="true"`, a labelled heading, `Escape` to dismiss, focus moved into the dialog on open, focus kept inside the dialog with Tab / Shift+Tab, and focus returned to the element that opened it on close.
 
 > Note: returning focus to the element that opened the modal is not implemented yet, and the modal does not trap focus: `Tab` / `Shift+Tab` can leave the dialog and reach the controls behind the overlay. `DonorModal.jsx` moves focus to the close button on open but does not restore it on close, so new modals should implement both the focus trap and the return step.
 
@@ -25,11 +25,11 @@ Contributor expectation: any new modal follows the same pattern — `role="dialo
 ## Interactive Controls
 
 - Use native `<button>`, `<a>`, or `<input>` elements for anything clickable. Do not use a clickable `<div>` for an action.
-- Donor cards in [`src/components/DonorCard.jsx`](../src/components/DonorCard.jsx) are keyboard accessible: each card is an `<article>` with `role="button"`, `tabIndex={0}`, an `aria-label` ("View profile of {name}"), and an `Enter` key handler that opens the detail modal. `Space` is not handled yet, so the card does not yet offer full button keyboard behaviour — the expected pattern is both `Enter` and `Space`.
+- Donor cards in [`src/components/DonorCard.jsx`](../src/components/DonorCard.jsx) are keyboard accessible: each card is an `<article>` with `role="button"`, `tabIndex={0}`, an `aria-label` ("View profile of {name}"), and an `Enter`/`Space` key handler that opens the detail modal, matching the expected button keyboard pattern (both `Enter` and `Space`).
 - The card's actions are native buttons with labels: "Request {name}" (disabled while the donor is unavailable) and "View details". Known gap: the visible label of the request button is "Request Donor", but its accessible name is "Request {name}", which does not contain the visible label (WCAG 2.1 label in name). Contributors must make accessible names contain the visible label.
 - Filter pills are toggle buttons. On the Donors page in [`src/pages/DonorsPage.jsx`](../src/pages/DonorsPage.jsx), the blood-group pills sit in a `role="group"` labelled "Filter by blood type", and each pill is a native `<button>` with `aria-pressed` set from the selected group.
 - Label icon-only buttons: the city search input has `aria-label="Search by city"`, and its clear button has `aria-label="Clear city search"`.
-- Hide decorative visuals from assistive technology with `aria-hidden="true"` — for example the `×` icon in the clear-search button, and the whole decorative wave background: [`src/components/WaveBackground.jsx`](../src/components/WaveBackground.jsx) renders its `hero` and `subtle` variants inside `aria-hidden="true"` containers.
+- Hide decorative visuals from assistive technology with `aria-hidden="true"` - for example the `×` icon in the clear-search button, and the whole decorative wave background: [`src/components/WaveBackground.jsx`](../src/components/WaveBackground.jsx) renders its `hero` and `subtle` variants inside `aria-hidden="true"` containers.
 
 ---
 
@@ -76,7 +76,7 @@ Contributor expectation: any new modal follows the same pattern — `role="dialo
 Before opening a UI pull request, check:
 
 1. **Tab order**: `Tab` through the changed view. Every interactive element is reachable, focus is visible, and the order follows the visual layout.
-2. **Keyboard**: donor cards open with `Enter` (the expected pattern also includes `Space`, which is not handled yet); the modal closes with `Escape`; `/` focuses the city search on the Donors page.
+2. **Keyboard**: donor cards open with `Enter` and `Space`; the modal closes with `Escape`; `/` focuses the city search on the Donors page.
 3. **Screen reader**: the modal announces its heading, filter pills announce their pressed state, and the navbar announces the live donor count.
 4. **Lighthouse**: run a Lighthouse Accessibility audit on the changed page and fix any issues it reports.
 
@@ -88,6 +88,6 @@ Before opening a UI pull request, check:
 - [ ] Icon-only buttons have an `aria-label`; toggle buttons expose their state with `aria-pressed` or `aria-expanded`.
 - [ ] Decorative images, icons, and backgrounds use `aria-hidden="true"`.
 - [ ] New modals use `role="dialog"`, `aria-modal="true"`, a labelled heading, `Escape` to dismiss, focus kept inside the dialog with `Tab` / `Shift+Tab`, and focus management on open and close.
-- [ ] Accessible names contain the visible label — check the "Copy Info" and "Request Donor" buttons.
+- [ ] Accessible names contain the visible label - check the "Copy Info" and "Request Donor" buttons.
 - [ ] New animations respect `prefers-reduced-motion: reduce`.
 - [ ] Tab-order and Lighthouse Accessibility checks pass (see "Quick Manual Testing" above).
