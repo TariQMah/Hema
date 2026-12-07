@@ -88,6 +88,6 @@ Before opening a UI pull request, check:
 - [ ] Icon-only buttons have an `aria-label`; toggle buttons expose their state with `aria-pressed` or `aria-expanded`.
 - [ ] Decorative images, icons, and backgrounds use `aria-hidden="true"`.
 - [ ] New modals use `role="dialog"`, `aria-modal="true"`, a labelled heading, `Escape` to dismiss, focus kept inside the dialog with `Tab` / `Shift+Tab`, and focus management on open and close.
-- [ ] Accessible names contain the visible label - check the "Copy Info" and "Request Donor" buttons.
+- [ ] Accessible names contain the visible label for any new or changed controls (the existing "Copy Info" and "Request Donor" gaps are documented above).
 - [ ] New animations respect `prefers-reduced-motion: reduce`.
 - [ ] Tab-order and Lighthouse Accessibility checks pass (see "Quick Manual Testing" above).
